@@ -12,6 +12,10 @@ def test_health_check() -> None:
     assert response.json() == {"status": "ok"}
 
 
-def test_daily_scan_stub_runs() -> None:
-    assert run_daily_scan() == "No promising digital arbitrage deals found today."
+def test_daily_scan_stub_runs(monkeypatch) -> None:
+    monkeypatch.setattr(
+        "app.services.scheduler.send_daily_report",
+        lambda deal_matches: None,
+    )
 
+    assert run_daily_scan() == "No promising digital arbitrage deals found today."

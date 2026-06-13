@@ -71,7 +71,11 @@ def test_deal_analyzer_creates_excellent_match() -> None:
                     "estimated_margin": 900,
                     "complexity_score": 10,
                     "risk_score": 10,
-                    "analysis": "Direct match with strong margin.",
+                    "final_score": 90,
+                    "recommendation": "excellent",
+                    "why": "Direct match with strong margin.",
+                    "questions_to_client": ["Which payment provider is required?"],
+                    "questions_to_supplier": ["Can the template be customized?"],
                 }
             ]
         )
@@ -86,9 +90,12 @@ def test_deal_analyzer_creates_excellent_match() -> None:
     assert matches[0].expected_margin == 900
     assert matches[0].complexity_score == 10
     assert matches[0].risk_score == 10
-    assert matches[0].final_score >= 85
+    assert matches[0].final_score == 90
     assert matches[0].score == matches[0].final_score
     assert matches[0].recommendation == "excellent"
+    assert matches[0].why == "Direct match with strong margin."
+    assert matches[0].questions_to_client == '["Which payment provider is required?"]'
+    assert matches[0].questions_to_supplier == '["Can the template be customized?"]'
 
 
 def test_deal_analyzer_penalizes_category_mismatch() -> None:

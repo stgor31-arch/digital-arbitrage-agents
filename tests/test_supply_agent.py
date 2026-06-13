@@ -42,6 +42,7 @@ class FakeOpenAIClient:
                 "seller_rating": 4.8,
                 "solution_type": "ready_template",
                 "summary": "Ready Telegram bot template for orders.",
+                "risk_notes": "Check template license.",
                 "is_valid_supply": True,
             },
             {
@@ -68,6 +69,7 @@ class FakeOpenAIClient:
                 "seller_rating": 4.9,
                 "solution_type": "freelancer_service",
                 "summary": "Freelancer offers Excel dashboard creation.",
+                "risk_notes": "Confirm revision scope.",
                 "is_valid_supply": True,
             },
             {
@@ -94,6 +96,7 @@ class FakeOpenAIClient:
                 "seller_rating": None,
                 "solution_type": "open_source_code",
                 "summary": "Open-source invoice generation code.",
+                "risk_notes": "Check license and maintenance status.",
                 "is_valid_supply": True,
             },
             {
@@ -120,6 +123,7 @@ class FakeOpenAIClient:
                 "seller_rating": 4.4,
                 "solution_type": "paid_script",
                 "summary": "Paid SaaS script with admin features.",
+                "risk_notes": "Check license and update policy.",
                 "is_valid_supply": True,
             },
             {
@@ -146,6 +150,7 @@ class FakeOpenAIClient:
                 "seller_rating": 4.7,
                 "solution_type": "no_code_template",
                 "summary": "No-code CRM template for Notion.",
+                "risk_notes": "Check customization limits.",
                 "is_valid_supply": True,
             },
             {
@@ -172,6 +177,7 @@ class FakeOpenAIClient:
                 "seller_rating": None,
                 "solution_type": "unknown",
                 "summary": "This is buyer demand, not supply.",
+                "risk_notes": "Not a supply offer.",
                 "is_valid_supply": False,
             },
             {
@@ -201,6 +207,7 @@ def test_supply_agent_classifies_offer_types(raw_item, classification, expected)
     assert supply.delivery_time == expected["delivery_time"]
     assert supply.seller_rating == expected["seller_rating"]
     assert supply.solution_type == expected["solution_type"]
+    assert supply.risk_notes == classification["risk_notes"]
     assert supply.is_valid_supply is expected["is_valid_supply"]
 
 
@@ -215,6 +222,7 @@ def test_supply_agent_collects_raw_items() -> None:
                     "seller_rating": 4.6,
                     "solution_type": "ready_template",
                     "summary": "Ready landing page template.",
+                    "risk_notes": "Check license.",
                     "is_valid_supply": True,
                 }
             ]

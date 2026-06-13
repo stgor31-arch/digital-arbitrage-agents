@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import json
 from pathlib import Path
 from typing import Any, Iterable
@@ -64,6 +66,7 @@ class SupplyAgent:
             seller_rating=result.get("seller_rating"),
             solution_type=result.get("solution_type", "unknown"),
             summary=result.get("summary"),
+            risk_notes=result.get("risk_notes"),
             is_valid_supply=bool(result.get("is_valid_supply", False)),
         )
 

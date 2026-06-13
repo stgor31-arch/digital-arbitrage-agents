@@ -1,0 +1,30 @@
+[
+  {
+    "source": "sample_upwork",
+    "title": "Need Telegram bot for cafe orders",
+    "description": "Client needs a Telegram bot to collect cafe orders, send payment links, and notify staff.",
+    "category": "telegram_bot",
+    "budget_min": 700,
+    "budget_max": 1200,
+    "urgency": "high",
+    "client_intent": "outsource",
+    "summary": "Client needs a Telegram ordering bot for a cafe.",
+    "reason": "The text asks to build a Telegram bot for a business workflow.",
+    "is_valid_demand": true,
+    "url": "https://example.com/sample-demand/telegram-bot"
+  },
+  {
+    "source": "sample_forum",
+    "title": "Excel inventory dashboard needed",
+    "description": "Small shop needs an Excel spreadsheet with inventory formulas and a simple dashboard.",
+    "category": "spreadsheet",
+    "budget_min": 150,
+    "budget_max": 400,
+    "urgency": "medium",
+    "client_intent": "buy",
+    "summary": "Client needs an Excel inventory dashboard.",
+    "reason": "The text asks for a spreadsheet with formulas and a dashboard.",
+    "is_valid_demand": true,
+    "url": "https://example.com/sample-demand/excel-dashboard"
+  }
+]

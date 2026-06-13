@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import json
 from pathlib import Path
 from typing import Any
@@ -6,6 +8,7 @@ from app.models.deal_match import DealMatch
 from app.models.demand_item import DemandItem
 from app.models.supply_item import SupplyItem
 from app.services.config import settings
+from app.services.guardrails import apply_guardrails
 from app.services.openai_client import get_openai_client
 
 
@@ -57,21 +60,24 @@ class DealAnalyzerAgent:
         fit_score = self._clamp_score(result.get("fit_score", 0))
         complexity_score = self._clamp_score(result.get("complexity_score", 50))
         risk_score = self._clamp_score(result.get("risk_score", 50))
-        final_score = self.calculate_final_score(
-            fit_score=fit_score,
-            estimated_margin=estimated_margin,
-            expected_revenue=expected_revenue,
-            complexity_score=complexity_score,
-            risk_score=risk_score,
-            category_match=category_match,
-        )
-        recommendation = self.recommend(final_score)
+        if result.get("final_score") is None:
+            final_score = self.calculate_final_score(
+                fit_score=fit_score,
+                estimated_margin=estimated_margin,
+                expected_revenue=expected_revenue,
+                complexity_score=complexity_score,
+                risk_score=risk_score,
+                category_match=category_match,
+            )
+        else:
+            final_score = self._clamp_score(result["final_score"])
+        recommendation = result.get("recommendation") or self.recommend(final_score)
 
-        return DealMatch(
+        deal_match = DealMatch(
             demand_item_id=demand_item.id,
             supply_item_id=supply_item.id,
             title=f"{demand_item.title} -> {supply_item.title}",
-            analysis=result.get("analysis"),
+            analysis=result.get("analysis") or result.get("why"),
             expected_revenue=expected_revenue,
             expected_cost=expected_cost,
             expected_margin=estimated_margin,
@@ -80,9 +86,14 @@ class DealAnalyzerAgent:
             risk_score=risk_score,
             final_score=final_score,
             recommendation=recommendation,
+            why=result.get("why"),
+            questions_to_client=self._json_list(result.get("questions_to_client")),
+            questions_to_supplier=self._json_list(result.get("questions_to_supplier")),
             score=final_score,
             status="new",
         )
+        apply_guardrails(deal_match, demand_item, supply_item)
+        return deal_match
 
     def _analyze_with_openai(
         self,
@@ -208,3 +219,11 @@ class DealAnalyzerAgent:
             if cleaned.startswith("json"):
                 cleaned = cleaned[4:]
         return json.loads(cleaned.strip())
+
+    @staticmethod
+    def _json_list(value: Any) -> str:
+        if value is None:
+            return "[]"
+        if isinstance(value, list):
+            return json.dumps(value, ensure_ascii=False)
+        return json.dumps([str(value)], ensure_ascii=False)

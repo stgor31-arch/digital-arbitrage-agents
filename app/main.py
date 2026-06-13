@@ -1,7 +1,10 @@
+from __future__ import annotations
+
 from fastapi import FastAPI
 
 from app.services.database import init_db
 from app.services.scheduler import create_scheduler
+from app.services.telegram import TelegramBotService
 
 
 app = FastAPI(
@@ -13,6 +16,14 @@ app = FastAPI(
 
 @app.get("/health")
 def health_check() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@app.post("/telegram/webhook")
+def telegram_webhook(update: dict) -> dict[str, str]:
+    callback_query = update.get("callback_query")
+    if callback_query:
+        TelegramBotService().handle_callback_query(callback_query)
     return {"status": "ok"}
 
 

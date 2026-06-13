@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import json
 from pathlib import Path
 from typing import Any, Iterable
@@ -58,6 +60,7 @@ class DemandAgent:
             urgency=result.get("urgency"),
             client_intent=result.get("client_intent"),
             summary=result.get("summary"),
+            reason=result.get("reason"),
             is_valid_demand=bool(result.get("is_valid_demand", False)),
         )
 

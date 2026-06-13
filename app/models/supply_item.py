@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 from datetime import datetime
+from typing import Optional
 
 from sqlalchemy import Boolean, DateTime, Float, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
@@ -12,16 +15,17 @@ class SupplyItem(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     source: Mapped[str] = mapped_column(String(120), nullable=False)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
-    description: Mapped[str | None] = mapped_column(Text)
-    category: Mapped[str | None] = mapped_column(String(120))
-    price: Mapped[float | None] = mapped_column(Float)
-    cost_min: Mapped[float | None] = mapped_column(Float)
-    cost_max: Mapped[float | None] = mapped_column(Float)
-    delivery_time: Mapped[str | None] = mapped_column(String(120))
-    seller_rating: Mapped[float | None] = mapped_column(Float)
-    solution_type: Mapped[str | None] = mapped_column(String(80))
-    summary: Mapped[str | None] = mapped_column(Text)
+    description: Mapped[Optional[str]] = mapped_column(Text)
+    category: Mapped[Optional[str]] = mapped_column(String(120))
+    price: Mapped[Optional[float]] = mapped_column(Float)
+    cost_min: Mapped[Optional[float]] = mapped_column(Float)
+    cost_max: Mapped[Optional[float]] = mapped_column(Float)
+    delivery_time: Mapped[Optional[str]] = mapped_column(String(120))
+    seller_rating: Mapped[Optional[float]] = mapped_column(Float)
+    solution_type: Mapped[Optional[str]] = mapped_column(String(80))
+    summary: Mapped[Optional[str]] = mapped_column(Text)
+    risk_notes: Mapped[Optional[str]] = mapped_column(Text)
     is_valid_supply: Mapped[bool] = mapped_column(Boolean, default=False, index=True)
-    url: Mapped[str | None] = mapped_column(String(500))
+    url: Mapped[Optional[str]] = mapped_column(String(500))
     is_processed: Mapped[bool] = mapped_column(Boolean, default=False, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)

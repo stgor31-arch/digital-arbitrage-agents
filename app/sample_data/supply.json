@@ -1,0 +1,50 @@
+[
+  {
+    "source": "sample_gumroad",
+    "title": "Telegram ordering bot template",
+    "description": "Ready Telegram ordering bot template with admin panel and order notifications.",
+    "category": "telegram_bot",
+    "price": 149,
+    "cost_min": 149,
+    "cost_max": 149,
+    "delivery_time": "instant",
+    "seller_rating": 4.8,
+    "solution_type": "ready_template",
+    "summary": "Ready Telegram ordering bot template.",
+    "risk_notes": "Check customization limits and license terms before resale.",
+    "is_valid_supply": true,
+    "url": "https://example.com/sample-supply/telegram-template"
+  },
+  {
+    "source": "sample_fiverr",
+    "title": "Excel dashboard freelancer",
+    "description": "Freelancer builds Excel dashboards with formulas and charts in three days.",
+    "category": "spreadsheet",
+    "price": 120,
+    "cost_min": 120,
+    "cost_max": 250,
+    "delivery_time": "3 days",
+    "seller_rating": 4.9,
+    "solution_type": "freelancer_service",
+    "summary": "Freelancer offers Excel dashboard creation.",
+    "risk_notes": "Confirm exact deliverables, revision count, and file ownership.",
+    "is_valid_supply": true,
+    "url": "https://example.com/sample-supply/excel-freelancer"
+  },
+  {
+    "source": "sample_marketplace",
+    "title": "Generic landing page template",
+    "description": "HTML landing page template for SaaS products.",
+    "category": "website",
+    "price": 49,
+    "cost_min": 49,
+    "cost_max": 49,
+    "delivery_time": "instant",
+    "seller_rating": 4.5,
+    "solution_type": "ready_template",
+    "summary": "Ready website landing page template.",
+    "risk_notes": "Category mismatch for non-website demand and possible adaptation work.",
+    "is_valid_supply": true,
+    "url": "https://example.com/sample-supply/landing-template"
+  }
+]
